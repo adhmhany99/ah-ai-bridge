@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — AH-Tools for Autodesk Revit</title>
+  <title>Privacy Policy — AH-AI Bridge for Autodesk Revit</title>
   <style>
     body {
       font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
@@ -14,7 +14,7 @@
       line-height: 1.65;
     }
     .container {
-      max-width: 880px;
+      max-width: 860px;
       margin: 0 auto;
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -43,14 +43,6 @@
     ul {
       padding-left: 22px;
     }
-    code {
-      background: #f1f5f9;
-      color: #0f172a;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 13px;
-    }
     .callout {
       background: #f0f9ff;
       border-left: 4px solid #0284c7;
@@ -76,57 +68,51 @@
 </head>
 <body>
   <div class="container">
-    <h1>AH-Tools — Publisher Privacy Policy</h1>
+    <h1>Privacy Policy — AH-AI Bridge</h1>
     <div class="meta">
       <strong>Publisher:</strong> AH-Tools (Eng. Adham Hany Mohamed) &nbsp;|&nbsp;
-      <strong>Scope:</strong> All AH-Tools Add-ins for Autodesk&reg; Revit&reg; (including AH-AI Bridge, AH-Sleeves, and future AH-Tools products) &nbsp;|&nbsp;
+      <strong>Product:</strong> AH-AI Bridge for Autodesk&reg; Revit&reg; &nbsp;|&nbsp;
       <strong>Effective Date:</strong> December 2, 2026
     </div>
 
     <div class="callout">
-      <strong>Summary:</strong> All <strong>AH-Tools</strong> add-ins for Autodesk Revit are built with a <strong>local-first, zero-telemetry architecture</strong>. AH-Tools does not operate cloud servers, does not track users, and does not collect, store, transmit, or sell your Autodesk Revit models, project data, API keys, or personal information.
+      <strong>Summary:</strong> AH-AI Bridge is designed with a <strong>local-first, zero-telemetry architecture</strong>. AH-Tools does not collect, store, transmit, or sell your Autodesk Revit models, project data, API keys, or personal information.
     </div>
 
-    <h2>1. Scope of This Policy</h2>
-    <p>This Privacy Policy applies to all desktop software add-ins, plugins, utilities, and documentation published by <strong>AH-Tools (Eng. Adham Hany Mohamed)</strong> on the Autodesk App Store (Design and Make Marketplace) or distributed directly, including <strong>AH-AI Bridge</strong>, <strong>AH-Sleeves</strong>, and other AH-Tools Revit BIM automation add-ins.</p>
-
-    <h2>2. Information We Do Not Collect</h2>
-    <p>AH-Tools does <strong>not</strong> operate any cloud backend, analytics server, crash-reporting server, or telemetry service. Our add-ins do <strong>not</strong> collect, log externally, or transmit to AH-Tools:</p>
+    <h2>1. Information We Do Not Collect</h2>
+    <p>AH-Tools does <strong>not</strong> operate any cloud backend, analytics server, or telemetry service for AH-AI Bridge. The add-in does not collect or transmit:</p>
     <ul>
-      <li>Autodesk Revit project files (<code>.rvt</code>, <code>.rfa</code>), BIM geometry, schedules, families, or model parameters.</li>
-      <li>Personally identifiable information (name, email address, phone number, IP address, machine identifier, or usage analytics).</li>
-      <li>API keys, authentication credentials, or AI prompt/conversation histories.</li>
+      <li>Autodesk Revit project files (<code>.rvt</code> / <code>.rfa</code>), BIM geometry, schedules, or model parameters.</li>
+      <li>Personally identifiable information (name, email, IP address, machine ID, or usage analytics).</li>
+      <li>API keys, authentication tokens, or prompt histories.</li>
     </ul>
 
-    <h2>3. Local Execution for Standard BIM Add-ins</h2>
-    <p>Standard AH-Tools Revit add-ins (such as <strong>AH-Sleeves</strong> and modeling/coordination utilities) execute 100% offline inside your local Autodesk Revit session. No network connections are initiated by these tools except when you explicitly click a documentation, support, or profile link in the About dialog or Help documentation.</p>
+    <h2>2. Local MCP Server Communication</h2>
+    <p>AH-AI Bridge hosts a local Model Context Protocol (MCP) HTTP/SSE server bound exclusively to the local loopback address (<code>127.0.0.1</code> / <code>localhost</code>, default port <code>15888</code>). All communication between Autodesk Revit and local MCP clients (such as Claude Desktop, Antigravity, Cursor, VS Code, Windsurf, Cline, or Roo Code) remains strictly on your local workstation.</p>
 
-    <h2>4. Local MCP &amp; Optional AI Features (Applicable to AH-AI Bridge &amp; AI-Enabled Add-ins)</h2>
-    <p>For AI-enabled AH-Tools products such as <strong>AH-AI Bridge</strong>:</p>
+    <h2>3. Optional Third-Party AI Providers (BYOK &amp; External MCP Agents)</h2>
+    <p>AH-AI Bridge provides two optional ways for you to interact with AI models:</p>
     <ul>
-      <li><strong>Local MCP Server:</strong> The built-in Model Context Protocol (MCP) server binds exclusively to your local loopback interface (<code>127.0.0.1</code> / <code>localhost</code>, default port <code>15888</code>). Communication between Autodesk Revit and local MCP clients (such as Claude Desktop, Antigravity, Cursor, VS Code, Windsurf, Cline, or Roo Code) stays strictly on your local workstation.</li>
-      <li><strong>External MCP Clients:</strong> When you explicitly click <strong>Connect</strong> to register an external AI client installed on your computer, that client controls any data sent to its configured AI/LLM provider according to that client's and provider's privacy policies.</li>
-      <li><strong>Optional Bring-Your-Own-Key (BYOK) AI Chat:</strong> If you choose to configure your own API key and endpoint (such as OpenAI, DeepSeek, OpenRouter, Groq, Google Gemini, Mistral AI, or a local Ollama / LM Studio server), prompts and requested context are sent directly from your computer to your chosen endpoint over HTTPS. AH-Tools never proxies, sees, or stores these requests.</li>
-      <li><strong>User Safety Controls:</strong> AI-enabled modifications are governed by user-selected Execution Permission Modes (<em>Ask for approval before every change</em>, <em>Auto — single undoable transaction</em>, or <em>Read-only</em>) and an interactive <em>Deletion Guard</em>, with every model modification revertible via Revit Undo (<code>Ctrl+Z</code>).</li>
+      <li><strong>External MCP Clients:</strong> When you explicitly click <strong>Connect</strong> to register AH-AI Bridge with an external AI client installed on your computer, that client controls which data is sent to its configured LLM provider according to that client's and provider's privacy policies.</li>
+      <li><strong>Built-In AH-AI Chat (Bring Your Own Key):</strong> If you choose to configure your own API key and endpoint (e.g., OpenAI, DeepSeek, OpenRouter, Groq, Google Gemini, Mistral AI, or a local Ollama / LM Studio server), prompts and requested context are sent directly from your computer to your chosen endpoint over HTTPS. AH-Tools never proxies, logs, or sees these requests.</li>
     </ul>
 
-    <h2>5. Local Configuration &amp; Data Retention</h2>
-    <p>Application settings (such as UI preferences, port settings, execution mode, or optional user-supplied BYOK API settings) are stored strictly locally on your Windows workstation under your user profile. AH-Tools retains zero remote user data. You may clear local settings at any time from the add-in settings or by uninstalling the application.</p>
+    <h2>4. Local Configuration Storage</h2>
+    <p>User preferences (selected execution permission mode, port number, and optional BYOK AI Chat configuration) are stored locally in your Windows user profile directory. You can clear or delete these settings at any time from the Settings window or by uninstalling AH-AI Bridge.</p>
 
-    <h2>6. Third-Party Links</h2>
-    <p>Our Help pages and About dialogs may contain links to external resources (such as LinkedIn or email links for support). Clicking those links is always initiated by you and subject to the respective third party's privacy policy.</p>
+    <h2>5. Execution Safety &amp; User Control</h2>
+    <p>AH-AI Bridge includes user-controlled Execution Permission Modes (<em>Ask for approval before every change</em>, <em>Auto</em>, and <em>Read-only</em>) plus a <em>Deletion Guard</em> that intercepts element deletions and parameter clearings for explicit confirmation before committing changes.</p>
 
-    <h2>7. Children's Privacy</h2>
-    <p>AH-Tools add-ins are professional AEC/BIM engineering tools intended for adult professionals and are not directed to individuals under the age of 18.</p>
+    <h2>6. Children's Privacy</h2>
+    <p>AH-AI Bridge is a professional BIM engineering tool intended for adult AEC/BIM professionals and is not directed to children under the age of 13.</p>
 
-    <h2>8. Updates to This Policy</h2>
-    <p>We may update this Privacy Policy as new AH-Tools add-ins or features are released. Any updates will be published at our official policy page (<a href="https://adhmhany99.github.io/privacy.html">https://adhmhany99.github.io/privacy.html</a>) with a revised effective date and bundled with updated releases.</p>
+    <h2>7. Policy Updates</h2>
+    <p>If this Privacy Policy is updated in future releases of AH-AI Bridge, the updated version will be published with a revised effective date and bundled with the application.</p>
 
-    <h2>9. Contact Information</h2>
-    <p>If you have any questions about this Privacy Policy or data handling across AH-Tools products, please contact:</p>
+    <h2>8. Contact Us</h2>
+    <p>If you have any questions regarding this Privacy Policy or data handling in AH-AI Bridge, please contact:</p>
     <p>
-      <strong>Eng. Adham Hany Mohamed — AH-Tools</strong><br />
-      Website: <a href="https://adhmhany99.github.io/">https://adhmhany99.github.io/</a><br />
+      <strong>Eng. Adham Hany Mohamed (AH-Tools)</strong><br />
       Email: <a href="mailto:adhmhany88@gmail.com">adhmhany88@gmail.com</a><br />
       LinkedIn: <a href="https://www.linkedin.com/in/adhamhany22">https://www.linkedin.com/in/adhamhany22</a>
     </p>
