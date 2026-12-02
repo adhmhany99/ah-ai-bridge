@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — AH-AI Bridge for Autodesk Revit</title>
+  <style>
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      color: #1e293b;
+      background: #f8fafc;
+      margin: 0;
+      padding: 24px;
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 32px 36px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      margin-top: 0;
+      color: #0f172a;
+      font-size: 26px;
+      border-bottom: 2px solid #0284c7;
+      padding-bottom: 10px;
+    }
+    h2 {
+      color: #0369a1;
+      font-size: 18px;
+      margin-top: 24px;
+      margin-bottom: 8px;
+    }
+    .meta {
+      color: #64748b;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+    ul {
+      padding-left: 22px;
+    }
+    .callout {
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      padding: 12px 16px;
+      border-radius: 4px;
+      margin: 16px 0;
+    }
+    a {
+      color: #0284c7;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .footer {
+      margin-top: 30px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 13px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Privacy Policy — AH-AI Bridge</h1>
+    <div class="meta">
+      <strong>Publisher:</strong> AH-Tools (Eng. Adham Hany Mohamed) &nbsp;|&nbsp;
+      <strong>Product:</strong> AH-AI Bridge for Autodesk&reg; Revit&reg; &nbsp;|&nbsp;
+      <strong>Effective Date:</strong> December 2, 2026
+    </div>
+
+    <div class="callout">
+      <strong>Summary:</strong> AH-AI Bridge is designed with a <strong>local-first, zero-telemetry architecture</strong>. AH-Tools does not collect, store, transmit, or sell your Autodesk Revit models, project data, API keys, or personal information.
+    </div>
+
+    <h2>1. Information We Do Not Collect</h2>
+    <p>AH-Tools does <strong>not</strong> operate any cloud backend, analytics server, or telemetry service for AH-AI Bridge. The add-in does not collect or transmit:</p>
+    <ul>
+      <li>Autodesk Revit project files (<code>.rvt</code> / <code>.rfa</code>), BIM geometry, schedules, or model parameters.</li>
+      <li>Personally identifiable information (name, email, IP address, machine ID, or usage analytics).</li>
+      <li>API keys, authentication tokens, or prompt histories.</li>
+    </ul>
+
+    <h2>2. Local MCP Server Communication</h2>
+    <p>AH-AI Bridge hosts a local Model Context Protocol (MCP) HTTP/SSE server bound exclusively to the local loopback address (<code>127.0.0.1</code> / <code>localhost</code>, default port <code>15888</code>). All communication between Autodesk Revit and local MCP clients (such as Claude Desktop, Antigravity, Cursor, VS Code, Windsurf, Cline, or Roo Code) remains strictly on your local workstation.</p>
+
+    <h2>3. Optional Third-Party AI Providers (BYOK &amp; External MCP Agents)</h2>
+    <p>AH-AI Bridge provides two optional ways for you to interact with AI models:</p>
+    <ul>
+      <li><strong>External MCP Clients:</strong> When you explicitly click <strong>Connect</strong> to register AH-AI Bridge with an external AI client installed on your computer, that client controls which data is sent to its configured LLM provider according to that client's and provider's privacy policies.</li>
+      <li><strong>Built-In AH-AI Chat (Bring Your Own Key):</strong> If you choose to configure your own API key and endpoint (e.g., OpenAI, DeepSeek, OpenRouter, Groq, Google Gemini, Mistral AI, or a local Ollama / LM Studio server), prompts and requested context are sent directly from your computer to your chosen endpoint over HTTPS. AH-Tools never proxies, logs, or sees these requests.</li>
+    </ul>
+
+    <h2>4. Local Configuration Storage</h2>
+    <p>User preferences (selected execution permission mode, port number, and optional BYOK AI Chat configuration) are stored locally in your Windows user profile directory. You can clear or delete these settings at any time from the Settings window or by uninstalling AH-AI Bridge.</p>
+
+    <h2>5. Execution Safety &amp; User Control</h2>
+    <p>AH-AI Bridge includes user-controlled Execution Permission Modes (<em>Ask for approval before every change</em>, <em>Auto</em>, and <em>Read-only</em>) plus a <em>Deletion Guard</em> that intercepts element deletions and parameter clearings for explicit confirmation before committing changes.</p>
+
+    <h2>6. Children's Privacy</h2>
+    <p>AH-AI Bridge is a professional BIM engineering tool intended for adult AEC/BIM professionals and is not directed to children under the age of 13.</p>
+
+    <h2>7. Policy Updates</h2>
+    <p>If this Privacy Policy is updated in future releases of AH-AI Bridge, the updated version will be published with a revised effective date and bundled with the application.</p>
+
+    <h2>8. Contact Us</h2>
+    <p>If you have any questions regarding this Privacy Policy or data handling in AH-AI Bridge, please contact:</p>
+    <p>
+      <strong>Eng. Adham Hany Mohamed (AH-Tools)</strong><br />
+      Email: <a href="mailto:adhmhany88@gmail.com">adhmhany88@gmail.com</a><br />
+      LinkedIn: <a href="https://www.linkedin.com/in/adhamhany22">https://www.linkedin.com/in/adhamhany22</a>
+    </p>
+
+    <div class="footer">
+      &copy; 2026 AH-Tools (Eng. Adham Hany Mohamed). Autodesk and Revit are registered trademarks of Autodesk, Inc.
+    </div>
+  </div>
+</body>
+</html>
