@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AH-AI Bridge for Autodesk Revit — User Guide</title>
+  <style>
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      color: #1e293b;
+      background: #f8fafc;
+      margin: 0;
+      padding: 24px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 32px 36px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      margin-top: 0;
+      color: #0f172a;
+      font-size: 26px;
+      border-bottom: 2px solid #0284c7;
+      padding-bottom: 10px;
+    }
+    h2 {
+      color: #0369a1;
+      font-size: 18px;
+      margin-top: 26px;
+      margin-bottom: 8px;
+    }
+    h3 {
+      color: #0f172a;
+      font-size: 15px;
+      margin-top: 16px;
+      margin-bottom: 6px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+    code {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    ul, ol {
+      padding-left: 22px;
+    }
+    .callout {
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      padding: 12px 16px;
+      border-radius: 4px;
+      margin: 14px 0;
+    }
+    .footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 13px;
+      color: #64748b;
+    }
+    a {
+      color: #0284c7;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AH-AI Bridge for Autodesk&reg; Revit&reg;</h1>
+    <p>
+      <span class="badge">Version 1.0.0</span>
+      <span class="badge">Revit 2022 – 2027 (Win64)</span>
+      <span class="badge">Local MCP Server &amp; In-Revit AI Chat</span>
+    </p>
+
+    <p>
+      <strong>AH-AI Bridge</strong> connects your live Autodesk Revit session to modern AI coding &amp; engineering agents via a secure local Model Context Protocol (MCP) server, while also providing a built-in dockable <strong>AH-AI Chat</strong> assistant directly inside Revit.
+    </p>
+
+    <h2>1. Key Features</h2>
+    <ul>
+      <li><strong>16 Fast Native Revit Tools:</strong> Zero-compilation native tools (~5–20 ms) for project overview, element querying &amp; grouping, parameter inspection, worksets &amp; MEP system mapping, bulk parameter updates, model warnings QA, view highlighting/isolating/coloring, and view image export.</li>
+      <li><strong>Dynamic Roslyn C# Execution Engine:</strong> Run custom Revit API scripts directly against your active model inside single, cleanly undoable transactions (<code>Ctrl+Z</code>).</li>
+      <li><strong>One-Click Agent Discovery &amp; Registration:</strong> Automatically detects and connects 10 popular AI agents: Claude Desktop, Antigravity (Google), VS Code (Copilot), Cursor AI, Windsurf, Cline, Roo Code, Hermes Agent, Claw Agent, and DeepSeek Harness.</li>
+      <li><strong>Built-In Dockable AI Chat (BYOK):</strong> Chat inside Revit using your own API key from any OpenAI-compatible provider (OpenAI, DeepSeek, OpenRouter, Groq, Ollama, LM Studio, CraftCode, etc.).</li>
+      <li><strong>Safety Guardrails:</strong> Choose between <em>Approval Mode</em> (ask before every change), <em>Auto Mode</em> (each change is a single undoable transaction), or <em>Read-Only Mode</em> (queries &amp; dry runs only), backed by an interactive <em>Deletion Guard</em>.</li>
+      <li><strong>Live Bridge Activity Console:</strong> Real-time visibility into every MCP request, native tool call, and C# execution result.</li>
+    </ul>
+
+    <h2>2. Ribbon Commands</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Tab</th>
+          <th>Panel</th>
+          <th>Command</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>AH-Tools</code></td>
+          <td><code>AH Tools</code></td>
+          <td><strong>AH-AI Bridge</strong></td>
+          <td>Opens the Control Center to manage the local MCP server (port 15888), connect/disconnect AI agents, set safety modes, open the dockable AH-AI Chat panel, and monitor live activity.</td>
+        </tr>
+        <tr>
+          <td><code>AH-Tools</code></td>
+          <td><code>About</code></td>
+          <td><strong>About</strong></td>
+          <td>Displays developer and support contact information for AH-Tools.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Quick Start Guide</h2>
+    <ol>
+      <li>Launch Autodesk Revit (2022–2027) and open any Revit model. The local AH-AI Bridge server starts automatically on <code>http://localhost:15888</code>.</li>
+      <li>Open the <strong>AH-Tools</strong> ribbon tab and click <strong>AH-AI Bridge</strong> to launch the Control Center.</li>
+      <li>Select your preferred <strong>Execution Permission Mode</strong> (<em>Ask for approval</em>, <em>Auto</em>, or <em>Read-only</em>) and keep <strong>Deletion Guard</strong> enabled for extra protection.</li>
+      <li><strong>Option A — Connect External AI Agents:</strong> In the <em>Discovered AI Agents</em> panel, click <strong>Connect</strong> next to your preferred agent (e.g., Claude Desktop, Cursor, VS Code, Antigravity) or click <strong>Connect All</strong>. Restart your AI agent once so it loads the <code>ah-ai-bridge</code> MCP server.</li>
+      <li><strong>Option B — Use In-Revit AI Chat:</strong> Click <strong>Settings</strong> to enter your OpenAI-compatible API endpoint, model name, and API key, then click <strong>Open AI Chat</strong> to open the dockable chat pane inside Revit.</li>
+      <li>Review every command in the <strong>Live Bridge Activity</strong> console. Any model modification can be reverted with standard Revit Undo (<code>Ctrl+Z</code>).</li>
+    </ol>
+
+    <h2>4. Built-In MCP Tools</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Tool Name</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>get_revit_model_overview</code></td><td>Fast project summary: document info, Revit version, active view, worksets, levels, categories, warnings &amp; selection counts.</td></tr>
+        <tr><td><code>query_revit_elements</code></td><td>Filter elements by category, level, workset, MEP system, family/type, or active view with optional grouping and parameter fields.</td></tr>
+        <tr><td><code>get_element_details</code></td><td>Inspect full instance &amp; type parameters, bounding boxes, workset, level, and MEP system for up to 10 elements.</td></tr>
+        <tr><td><code>list_worksets_and_systems</code></td><td>List all user worksets (with element counts) plus MEP piping and duct systems/types.</td></tr>
+        <tr><td><code>set_parameter_bulk</code></td><td>Update parameters (including moving elements to a Workset by name) across multiple elements in one undoable transaction.</td></tr>
+        <tr><td><code>get_revit_warnings</code></td><td>Return grouped Revit model warnings with occurrence counts and sample Element IDs.</td></tr>
+        <tr><td><code>view_control_elements</code></td><td>Visually select, zoom, temporarily isolate, hide, color-override, or reset elements in the active view.</td></tr>
+        <tr><td><code>export_view_image</code></td><td>Export the active or specified Revit view as a PNG image for visual inspection.</td></tr>
+        <tr><td><code>execute_revit_csharp_code</code></td><td>Compile and execute custom Roslyn C# Revit API scripts in a single undoable transaction.</td></tr>
+        <tr><td><code>get_revit_project_info</code></td><td>Retrieve active document metadata, path, active view, and worksharing status.</td></tr>
+        <tr><td><code>get_revit_selection</code></td><td>Inspect currently selected elements in the active Revit view.</td></tr>
+        <tr><td><code>get_revit_categories_summary</code></td><td>Count all active model and annotation categories across Architecture, Structure, and MEP.</td></tr>
+        <tr><td><code>list_revit_levels</code></td><td>List all project levels sorted by elevation (mm and ft).</td></tr>
+        <tr><td><code>list_revit_views</code></td><td>List project views with optional view type or name filtering.</td></tr>
+        <tr><td><code>select_revit_elements</code></td><td>Select elements in the active view by Element IDs.</td></tr>
+        <tr><td><code>ping</code></td><td>Verify live connectivity to AH-AI Bridge inside Revit.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. Installation &amp; Uninstallation</h2>
+    <p>
+      <strong>Installation:</strong> Run the installer downloaded from the Autodesk App Store. The add-in bundle is installed automatically to the standard Autodesk <code>ApplicationPlugins</code> folder (<code>%ProgramData%\Autodesk\ApplicationPlugins\AH-AI-Bridge.bundle</code> or <code>%AppData%\Autodesk\ApplicationPlugins\AH-AI-Bridge.bundle</code>) and loads automatically across Revit 2022–2027.
+    </p>
+    <p>
+      <strong>Uninstallation:</strong> Close all running Autodesk Revit sessions, then open Windows <strong>Settings &gt; Apps &gt; Installed apps</strong> (or <strong>Control Panel &gt; Programs and Features</strong>), locate <strong>AH-AI Bridge</strong>, and click <strong>Uninstall</strong>.
+    </p>
+
+    <div class="callout">
+      <strong>Notes &amp; Limitations:</strong>
+      Revit must not be paused inside a modal dialog or warning popup when an AI agent executes a command. After clicking <strong>Connect</strong> for an external MCP client for the first time, restart that client once to load the server tools.
+    </div>
+
+    <h2>6. Support &amp; Contact</h2>
+    <p>
+      <strong>Developer:</strong> Eng. Adham Hany Mohamed (AH-Tools)<br />
+      <strong>Email:</strong> <a href="mailto:adhmhany88@gmail.com">adhmhany88@gmail.com</a><br />
+      <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/adhamhany22">https://www.linkedin.com/in/adhamhany22</a>
+    </p>
+
+    <div class="footer">
+      &copy; 2026 Eng. Adham Hany Mohamed (AH-Tools). Autodesk and Revit are registered trademarks of Autodesk, Inc.
+    </div>
+  </div>
+</body>
+</html>
